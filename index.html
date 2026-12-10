@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Bomb Challenge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-grid"></div>
+    <div class="explosion-effect" id="explosionEffect"></div>
+
+    <main class="container">
+
+        <!-- START SCREEN -->
+        <section class="screen start-screen" id="startScreen">
+
+            <div class="top-label">TEAM CHALLENGE</div>
+
+            <h1>TIME BOMB <span>CHALLENGE</span></h1>
+
+            <p class="subtitle">
+                Work together. Think fast. Beat the clock.
+            </p>
+
+            <div class="bomb-area">
+                <div class="bomb-fuse">
+                    <svg class="fuse-line" viewBox="-3 -5 49 37">
+                        <path
+                            d="M 2.5 -0.5 L 20.5 -0.5 C 31.55 -0.5 40.5 8.45 40.5 19.5 L 40.5 26.5"
+                            pathLength="100"
+                        />
+                    </svg>
+
+                    <div class="fuse-spark"></div>
+                </div>
+                <div class="bomb-cap"></div>
+                <div class="bomb-body"></div>
+                <div class="bomb-highlight"></div>
+            </div>
+
+            <div class="instructions">
+                <h2>MISSION INSTRUCTIONS</h2>
+                <p>01. Solve your team's puzzle correctly.</p>
+                <p>02. Press your team's button when finished.</p>
+                <p>03. All four teams must complete the mission.</p>
+                <p class="instruction-warning">
+                    You have only limited time. Don't waste it!
+                </p>
+            </div>
+
+            <div class="time-setting">
+                <label for="gameMinutes">GAME DURATION (MINUTES)</label>
+
+                <input
+                    type="number"
+                    id="gameMinutes"
+                    min="1"
+                    max="60"
+                    value="3"
+                    onclick="event.stopPropagation()"
+                >
+            </div>
+
+            <button class="start-btn" onclick="startGame()">
+                START MISSION
+            </button>
+
+            <div class="footer">TIME MANAGEMENT ACTIVITY</div>
+
+        </section>
+
+
+        <!-- GAME SCREEN -->
+        <section class="screen game-screen hidden" id="gameScreen">
+
+            <div class="top-label">MISSION IN PROGRESS</div>
+
+            <h1>TIME BOMB <span>CHALLENGE</span></h1>
+
+            <div class="bomb-area game-bomb">
+               <div class="bomb-fuse">
+                    <svg class="fuse-line" viewBox="-3 -5 49 37">
+                        <path
+                            d="M 2.5 -0.5 L 20.5 -0.5 C 31.55 -0.5 40.5 8.45 40.5 19.5 L 40.5 26.5"
+                            pathLength="100"
+                        />
+                    </svg>
+
+                    <div class="fuse-spark"></div>
+                </div>
+                <div class="bomb-cap"></div>
+                <div class="bomb-body"></div>
+                <div class="bomb-highlight"></div>
+            </div>
+
+            <div class="timer-label">TIME REMAINING</div>
+            <div class="timer" id="timer">03:00</div>
+
+            <p class="status" id="status">
+                COMPLETE YOUR TEAM'S PUZZLE!
+            </p>
+
+            <div class="teams-section">
+                <h2>TEAM STATUS</h2>
+
+                <div class="team-buttons">
+
+                    <button class="team-btn team-red" data-team="1">
+                        TEAM 1
+                        <span>NOT COMPLETED</span>
+                    </button>
+
+                    <button class="team-btn team-blue" data-team="2">
+                        TEAM 2
+                        <span>NOT COMPLETED</span>
+                    </button>
+
+                    <button class="team-btn team-yellow" data-team="3">
+                        TEAM 3
+                        <span>NOT COMPLETED</span>
+                    </button>
+
+                    <button class="team-btn team-purple" data-team="4">
+                        TEAM 4
+                        <span>NOT COMPLETED</span>
+                    </button>
+
+                </div>
+            </div>
+
+            <p class="warning">
+                ⚠ ALL FOUR TEAMS MUST COMPLETE THE MISSION
+            </p>
+
+            <button id="resetBtn" class="reset-btn">
+                RESET CHALLENGE
+            </button>
+
+            <div class="footer">TIME MANAGEMENT ACTIVITY</div>
+
+        </section>
+
+
+        <!-- END SCREEN -->
+        <section class="screen end-screen hidden" id="endScreen">
+
+            <div class="top-label">MISSION RESULT</div>
+
+            <div class="result-icon" id="resultIcon">💥</div>
+
+            <h1 id="resultTitle">TIME IS UP!</h1>
+
+            <p class="result-message" id="resultMessage">
+                The bomb has exploded!
+            </p>
+
+            <button id="playAgainBtn" class="start-btn">
+                PLAY AGAIN
+            </button>
+
+            <div class="footer">TIME MANAGEMENT ACTIVITY</div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

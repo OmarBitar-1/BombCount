@@ -1,0 +1,663 @@
+/* ===== GLOBAL ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at center, #1b1028, #090b16 70%);
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 20px 0;
+}
+
+.background-grid {
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(#ffffff08 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+}
+
+/* ===== MAIN CONTAINER ===== */
+
+.container {
+    position: relative;
+    z-index: 1;
+    width: 92%;
+    max-width: 850px;
+    min-height: 90vh;
+    padding: 35px 25px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: #111321ed;
+    border: 1px solid #8b42ff66;
+    border-radius: 25px;
+    box-shadow: 0 0 45px #7b2cff22;
+}
+
+.screen {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ===== HEADER ===== */
+
+.top-label {
+    color: #00e5ff;
+    background: #00e5ff12;
+    border: 1px solid #00e5ff66;
+    border-radius: 30px;
+    padding: 10px 22px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    margin-bottom: 22px;
+    box-shadow: 0 0 15px #00e5ff22;
+}
+
+h1 {
+    font-size: clamp(30px, 6vw, 58px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px #ff174455;
+}
+
+h1 span {
+    color: #ff1744;
+    text-shadow: 0 0 20px #ff1744aa;
+}
+
+.subtitle {
+    color: #999bb5;
+    margin-top: 12px;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+/* ===== CSS BOMB DESIGN ===== */
+
+
+/* ===== IMPROVED BOMB DESIGN ===== */
+
+.bomb-area {
+    position: relative;
+    width: 190px;
+    height: 165px;
+    margin: 25px auto 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: bombFloat 2s ease-in-out infinite;
+}
+
+/* Main metallic body */
+
+.bomb-body {
+    position: absolute;
+    width: 112px;
+    height: 112px;
+    top: 35px;
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            ellipse at 32% 23%,
+            #aeb5c4 0%,
+            #626b7e 17%,
+            #343c50 43%,
+            #171d2b 72%,
+            #080c16 100%
+        );
+
+    border: 3px solid #929bac;
+
+    box-shadow:
+        inset 5px 7px 12px #ffffff55,
+        inset -12px -15px 20px #000c,
+        0 0 0 3px #252d3d,
+        0 0 25px #ff174455,
+        0 12px 20px #000a;
+
+    z-index: 2;
+}
+
+/* Metallic top cap */
+
+.bomb-cap {
+    position: absolute;
+    width: 35px;
+    height: 25px;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    background: linear-gradient(
+        90deg,
+        #343b4a,
+        #d0d4df,
+        #626b7d,
+        #252c3a
+    );
+
+    border: 2px solid #b7bdca;
+    border-radius: 7px 7px 3px 3px;
+
+    box-shadow:
+        inset 0 3px 5px #ffffff66,
+        0 4px 7px #000a;
+
+    z-index: 4;
+}
+
+/* Curved fuse */
+
+.bomb-fuse {
+    position: absolute;
+    width: 43px;
+    height: 32px;
+    top: -13px;
+    left: 26%;
+
+    transform: rotate(-18deg);
+
+    filter: drop-shadow(0 0 3px #ffb52e);
+    z-index: 5;
+}
+
+.fuse-line {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.fuse-line path {
+    fill: none;
+    stroke: #d6a85f;
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* Fuse spark */
+
+.fuse-spark {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+
+    border-radius: 50%;
+    background: #fff5a0;
+
+    box-shadow:
+        0 0 6px #fff,
+        0 0 14px #ffb300,
+        0 0 25px #ff5722;
+
+    animation: sparkPulse 0.3s infinite alternate;
+    z-index: 6;
+}
+
+/* Starting position on the start screen */
+.start-screen .fuse-spark {
+    left: -4.5px;
+    top: -3px;
+}
+
+/* Moving spark during the game */
+.game-bomb .fuse-spark {
+    left: 0;
+    top: 0;
+
+    offset-path: path(
+        "M 2.5 2.5 L 20.5 2.5 C 31.55 2.5 40.5 10.45 40.5 21.5 L 40.5 28.5"
+    );
+
+    offset-anchor: center;
+    offset-rotate: 0deg;
+    offset-distance: 0%;
+
+    animation:
+        sparkPulse 0.3s infinite alternate,
+        sparkTravel var(--game-duration, 180s) linear forwards;
+}
+
+@keyframes sparkTravel {
+    from {
+        offset-distance: 0%;
+    }
+
+    to {
+        offset-distance: 100%;
+    }
+}
+
+@keyframes burnFuse {
+    from {
+        stroke-dasharray: 100 100;
+        stroke-dashoffset: 0;
+    }
+
+    to {
+        stroke-dasharray: 100 100;
+        stroke-dashoffset: -100;
+    }
+}
+
+.game-bomb .fuse-line path {
+    animation: burnFuse var(--game-duration, 180s) linear forwards;
+}
+
+
+/* Metallic highlight */
+
+.bomb-highlight {
+    position: absolute;
+    width: 24px;
+    height: 43px;
+    top: 54px;
+    left: calc(50% - 32px);
+
+    border-radius: 50%;
+    background: linear-gradient(
+        180deg,
+        #ffffff55,
+        #ffffff08
+    );
+
+    filter: blur(5px);
+    transform: rotate(35deg);
+
+    pointer-events: none;
+    z-index: 3;
+}
+
+@keyframes bombFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes sparkPulse {
+    from {
+        opacity: 0.5;
+        transform: scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.4);
+    }
+}
+
+
+/* ===== INSTRUCTIONS ===== */
+
+.instructions {
+    width: 100%;
+    max-width: 520px;
+    margin: 20px 0 25px;
+    padding: 22px;
+    text-align: left;
+    background: #191d30;
+    border: 1px solid #8b42ff55;
+    border-radius: 15px;
+}
+
+.instructions h2,
+.teams-section h2 {
+    color: #00e5ff;
+    font-size: 15px;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.instructions p {
+    color: #c3c5d5;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.instructions .instruction-warning {
+    color: #ff536d;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* ===== TIMER ===== */
+
+.timer-label {
+    color: #00e5ff;
+    font-size: 12px;
+    letter-spacing: 6px;
+    margin: 5px 0 8px;
+    font-weight: bold;
+}
+
+.timer {
+    font-family: monospace;
+    font-size: clamp(75px, 15vw, 115px);
+    font-weight: bold;
+    color: #ff1744;
+    font-variant-numeric: tabular-nums;
+    text-shadow:
+        0 0 10px #ff1744,
+        0 0 30px #ff174499,
+        0 0 60px #ff174455;
+}
+
+.status {
+    color: #00e5ff;
+    background: #00e5ff0d;
+    border: 1px solid #00e5ff44;
+    border-radius: 30px;
+    padding: 11px 20px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    margin: 15px 0 25px;
+}
+
+/* ===== TEAM BUTTONS ===== */
+
+.teams-section {
+    width: 100%;
+    max-width: 560px;
+}
+
+.team-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.team-btn {
+    min-height: 75px;
+    padding: 13px;
+    border-radius: 12px;
+    border: 1px solid;
+    color: white;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.team-btn span {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+}
+
+.team-red {
+    background: #ff174422;
+    border-color: #ff1744aa;
+    box-shadow: inset 0 0 15px #ff174411;
+}
+
+.team-blue {
+    background: #168bff22;
+    border-color: #168bffaa;
+    box-shadow: inset 0 0 15px #168bff11;
+}
+
+.team-yellow {
+    background: #ffca2822;
+    border-color: #ffca28aa;
+    box-shadow: inset 0 0 15px #ffca2811;
+}
+
+.team-purple {
+    background: #b44bff22;
+    border-color: #b44bffaa;
+    box-shadow: inset 0 0 15px #b44bff11;
+}
+
+.team-btn:not(:disabled):hover {
+    transform: translateY(-4px);
+    filter: brightness(1.4);
+}
+
+.team-btn:disabled {
+    cursor: default;
+}
+
+/* Completed state */
+
+.team-btn.completed {
+    background: linear-gradient(135deg, #00c853, #087f3b);
+    border: 1px solid #65ff9b;
+    color: white;
+    box-shadow:
+        0 0 15px #00e67699,
+        0 0 30px #00e67644;
+    animation: completedPop 0.35s ease;
+}
+
+@keyframes completedPop {
+    0% { transform: scale(0.9); }
+    60% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+}
+
+/* ===== GENERAL BUTTONS ===== */
+
+button {
+    font-family: Arial, sans-serif;
+}
+
+.start-btn,
+.reset-btn {
+    padding: 17px 32px;
+    border: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.25s;
+}
+
+.start-btn {
+    background: linear-gradient(135deg, #ff1744, #b900ff);
+    color: white;
+    box-shadow: 0 0 20px #ff174455;
+}
+
+.start-btn:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 0 30px #ff1744aa;
+}
+
+.reset-btn {
+    margin-top: 20px;
+    background: #1b2033;
+    color: #00e5ff;
+    border: 1px solid #00e5ff66;
+}
+
+.reset-btn:hover {
+    background: #00e5ff22;
+}
+
+.warning {
+    color: #ff4566;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-top: 25px;
+}
+
+/* ===== END SCREEN ===== */
+
+.result-icon {
+    font-size: 90px;
+    margin: 25px 0;
+    filter: drop-shadow(0 0 25px #ff1744);
+}
+
+.end-screen h1 {
+    color: #ff1744;
+}
+
+.end-screen.success h1 {
+    color: #00e676;
+    text-shadow: 0 0 25px #00e67688;
+}
+
+.result-message {
+    color: #c3c5d5;
+    margin: 20px 0 35px;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* ===== EXPLOSION EFFECT ===== */
+
+.explosion-effect {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    background:
+        radial-gradient(circle at center,
+            #fff 0%,
+            #ffdf55 8%,
+            #ff6d00 20%,
+            #e60032 38%,
+            transparent 70%);
+}
+
+body.exploding .explosion-effect {
+    visibility: visible;
+    animation: explosionFlash 1.3s ease-out forwards;
+}
+
+body.exploding .container {
+    animation: screenShake 0.12s linear 9;
+}
+
+@keyframes explosionFlash {
+    0% {
+        opacity: 0;
+        transform: scale(0.1);
+    }
+    20% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+    45% {
+        opacity: 0.9;
+        transform: scale(1.5);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(2);
+    }
+}
+
+@keyframes screenShake {
+    0% { transform: translate(0, 0) rotate(0); }
+    25% { transform: translate(-9px, 5px) rotate(-1deg); }
+    50% { transform: translate(9px, -5px) rotate(1deg); }
+    75% { transform: translate(-7px, -3px) rotate(-1deg); }
+    100% { transform: translate(0, 0) rotate(0); }
+}
+
+/* ===== FOOTER ===== */
+
+.footer {
+    color: #60647c;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-top: 30px;
+}
+
+/* ===== MOBILE ===== */
+
+@media (max-width: 480px) {
+    .container {
+        width: 95%;
+        padding: 25px 14px;
+    }
+
+    .top-label {
+        letter-spacing: 3px;
+    }
+
+    .team-buttons {
+        gap: 9px;
+    }
+
+    .team-btn {
+        font-size: 13px;
+        min-height: 70px;
+    }
+
+    .team-btn span {
+        font-size: 8px;
+    }
+
+    .instructions {
+        padding: 16px;
+    }
+}
+
+.time-setting {
+    margin: 15px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.time-setting label {
+    color: #00e5ff;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.time-setting input {
+    width: 70px;
+    padding: 5px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
